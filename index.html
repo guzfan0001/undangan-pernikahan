@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html { width: 100%; height: 100%; font-family: 'Segoe UI', Arial, sans-serif; overflow: hidden; }
+
+        /* 1. Container Full Canva */
+        .canva-container {
+            width: 100%;
+            height: 100vh;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* 2. Header Informasi Tamu & Tombol (Posisi Paling Bawah) */
+        .bottom-header {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        /* Kotak Nama Tamu */
+        .box-tamu {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 10px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .box-tamu p {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 2px;
+        }
+
+        .box-tamu h2 {
+            font-size: 18px;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        /* Tombol Buka Undangan di Paling Bawah */
+        #btn-buka {
+            background: #d4af37; /* Warna Emas */
+            color: white;
+            padding: 12px 26px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border: 2px solid #ffffff;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        #btn-buka:hover {
+            background: #b38f2a;
+            transform: scale(1.02);
+        }
+
+        /* Efek Menyembunyikan Tombol Setelah Diklik */
+        .hilang {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Musik Undangan -->
+    <audio id="bg-music" loop>
+        <source src="https://drive.google.com/file/d/11jNOn7PYn2e7kVAQQkejeLbEuPWat_iC/view?usp=drivesdk.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- TAMPILAN CANVA FULL SCREEN -->
+    <div class="canva-container">
+        <!-- https://invitemywedd.my.canva.site/vira-agus -->
+    </div>
+
+    <!-- HEADER BOTTOM (Nama Tamu & Tombol Buka di Paling Bawah) -->
+    <div class="bottom-header">
+        <!-- Nama Tamu -->
+        <div class="box-tamu">
+            <p>Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+            <h2 id="nama-tamu">Tamu Undangan</h2>
+        </div>
+
+        <!-- Tombol Buka Undangan di Paling Bawah -->
+        <div id="btn-buka" onclick="putarMusik()">
+            🎵 Buka Undangan & Putar Musik
+        </div>
+    </div>
+
+    <script>
+        // 1. Ambil Nama Tamu dari Parameter Link (?to=Nama)
+        const urlParams = new URLSearchParams(window.location.search);
+        const nama = urlParams.get('to');
+        if (nama) {
+            document.getElementById('nama-tamu').innerText = decodeURIComponent(nama);
+        }
+
+        // 2. Fungsi Putar Musik & Sembunyikan Tombol
+        function putarMusik() {
+            var audio = document.getElementById('bg-music');
+            audio.play();
+            // Tombol Buka Undangan menghilang setelah diklik
+            document.getElementById('btn-buka').classList.add('hilang');
+        }
+    </script>
+
+</body>
+</html>
